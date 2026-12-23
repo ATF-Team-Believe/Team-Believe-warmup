@@ -4,6 +4,9 @@ Please read this guide before opening issues or pull requests.
 
 ## How to contribute
 
+See the detailed [GitHub workflow](docs/workflow.md) for the full step-by-step process (pick an issue, assign yourself, fork, branch naming, commits, PRs, and merges).
+
+Quick summary:
 1. Fork the repo and create a new branch from `main`.
 2. Make your changes.
 3. Commit using [Conventional Commits](https://www.conventionalcommits.org/).
