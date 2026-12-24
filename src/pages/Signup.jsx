@@ -27,7 +27,7 @@ export default function Signup() {
         // Duplicate email or other signup error.
         setError(err.message || 'Unable to create account. Please try again.');
       } else {
-        navigate('/lists');
+        navigate('/dashboard', { replace: true });
       }
     } finally {
       setSubmitting(false);
