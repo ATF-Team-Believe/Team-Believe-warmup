@@ -14,8 +14,19 @@ import './App.css';
 
 // Redirects the root path based on auth state.
 function Home() {
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated, loading, authError } = useAuth();
   if (loading) return null;
+  if (authError) {
+    return (
+      <div style={{ padding: '2rem', textAlign: 'center', color: '#991b1b' }}>
+        <p>Auth error: {authError}</p>
+        <p>
+          Copy <code>.env.example</code> to <code>.env</code> and fill in your
+          real Supabase URL and anon key.
+        </p>
+      </div>
+    );
+  }
   return isAuthenticated ? (
     <Navigate to="/lists" replace />
   ) : (

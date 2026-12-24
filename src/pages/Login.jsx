@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
-  const { signIn, loading: authLoading } = useAuth();
+  const { signIn, loading: authLoading, authError } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -40,6 +40,11 @@ export default function Login() {
         <h1>Log in</h1>
         <form onSubmit={handleSubmit} noValidate>
           {error && <div className="error" role="alert">{error}</div>}
+          {authError && (
+            <div className="error" role="alert">
+              {authError}
+            </div>
+          )}
           <div className="field">
             <label>Email</label>
             <input
