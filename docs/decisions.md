@@ -7,7 +7,7 @@ A simple to-do list web app with user accounts. Users can sign up, log in, creat
 - **Frontend:** React + Vite
 - **Backend + Auth + Database:** Supabase (Postgres, email/password auth, Row Level Security)
 - **Hosting:** Vercel (connected to GitHub, auto-deploys on push, public HTTPS URL)
-- **Repository:** GitHub (private, shared with judges)
+- **Repository:** GitHub (public, shared with judges)
 - **Styling:** plain CSS, responsive (mobile + desktop)
 
 ## Data model
