@@ -55,7 +55,7 @@ export function AuthProvider({ children }) {
 
     return () => {
       mounted = false;
-      supabase.auth.removeSubscription(authListener.subscription);
+      authListener.subscription.unsubscribe();
     };
   }, []);
 
