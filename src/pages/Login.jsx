@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { getNextPath } from '../lib/redirect';
 import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
   const { signIn, loading: authLoading, authError } = useAuth();
   const navigate = useNavigate();
+  const { search } = useLocation();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,7 +29,7 @@ export default function Login() {
         // Wrong credentials or account not confirmed.
         setError(err.message || 'Unable to log in. Please try again.');
       } else {
-        navigate('/lists');
+        navigate(getNextPath(search), { replace: true });
       }
     } finally {
       setSubmitting(false);
