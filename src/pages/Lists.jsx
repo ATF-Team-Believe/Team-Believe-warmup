@@ -18,6 +18,7 @@ export default function Lists() {
   const loadLists = async () => {
     if (!user) return;
     setLoading(true);
+    setError('');
     const { data, error: err } = await fetchLists(user.id);
     if (err) {
       setError(err.message || 'Unable to load lists.');
