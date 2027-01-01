@@ -23,7 +23,13 @@ export default function Lists() {
     if (err) {
       setError(err.message || 'Unable to load lists.');
     } else {
-      setLists(data || []);
+      const serverLists = data || [];
+      setLists((prev) => {
+        const serverIds = new Set(serverLists.map((list) => list.id));
+        // Keep locally created lists that haven't synced to the server yet
+        const localOnly = prev.filter((list) => !serverIds.has(list.id));
+        return [...localOnly, ...serverLists];
+      });
     }
     setLoading(false);
   };
