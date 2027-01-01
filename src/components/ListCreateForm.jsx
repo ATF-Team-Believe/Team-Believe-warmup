@@ -33,8 +33,9 @@ export default function ListCreateForm({ userId, onListCreated }) {
     <form onSubmit={handleSubmit} className="list-create-form" noValidate>
       {error && <div className="error" role="alert">{error}</div>}
       <div className="field">
-        <label>List name</label>
+        <label htmlFor="list-name">List name</label>
         <input
+          id="list-name"
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
