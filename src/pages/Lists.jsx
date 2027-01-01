@@ -36,7 +36,7 @@ export default function Lists() {
 
   useEffect(() => {
     loadLists();
-  }, [user]);
+  }, [user?.id]);
 
   const handleListCreated = (newList) => {
     setLists([newList, ...lists]);
